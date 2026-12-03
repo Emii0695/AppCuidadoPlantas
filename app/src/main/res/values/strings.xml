@@ -49,6 +49,7 @@
     <string name="marcar_planta">Marcar como regada</string>
 
 
-
+    <string name="contador_riegos">Riegos realizados: %1$d</string>
 
 </resources>
+

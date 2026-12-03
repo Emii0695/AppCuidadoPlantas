@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Button
 import androidx.recyclerview.widget.RecyclerView
 
 class PlantaAdapter(
@@ -20,6 +21,11 @@ class PlantaAdapter(
 
         val riego: TextView =
             itemView.findViewById(R.id.txtRiegoPlanta)
+        val contadorRiegos: TextView =
+            itemView.findViewById(R.id.txtContadorRiegos)
+
+        val btnRegar: Button =
+            itemView.findViewById(R.id.btnRegarPlanta)
     }
 
     override fun onCreateViewHolder(
@@ -39,6 +45,15 @@ class PlantaAdapter(
         val planta = plantas[position]
         holder.nombre.text = planta.nombre
         holder.riego.text = planta.riego
+        holder.contadorRiegos.text = holder.itemView.context.getString(
+            R.string.contador_riegos, planta.riegos
+        )
+        holder.btnRegar.setOnClickListener {
+            planta.riegos++
+            holder.contadorRiegos.text = holder.itemView.context.getString(
+                R.string.contador_riegos, planta.riegos
+            )
+        }
         holder.itemView.setOnClickListener {
             alSeleccionarPlanta(planta)
         }
