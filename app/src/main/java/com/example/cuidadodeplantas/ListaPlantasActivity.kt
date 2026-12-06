@@ -19,7 +19,9 @@ class ListaPlantasActivity : AppCompatActivity() {
     private val listaPlantas = mutableListOf(
         Planta("Tulipán rosado", "Riego: cada 3 días"),
         Planta("Monstera", "Riego: cada 7 días"),
-        Planta("Lavanda", "Riego: cada 5 días")
+        Planta("Lavanda", "Riego: cada 5 días"),
+        Planta("Cactus", "Riego: cada 14 días"),
+        Planta("Aloe Vera", "Riego: cada 10 días")
     )
 
     private lateinit var adaptador: PlantaAdapter
@@ -129,6 +131,7 @@ class ListaPlantasActivity : AppCompatActivity() {
             objeto.put("riego", planta.riego)
             objeto.put("tipo", planta.tipo)
             objeto.put("luz", planta.luz)
+            objeto.put("riegos", planta.riegos)
             arreglo.put(objeto)
         }
 
@@ -157,9 +160,13 @@ class ListaPlantasActivity : AppCompatActivity() {
                     nombre = objeto.getString("nombre"),
                     riego = objeto.getString("riego"),
                     tipo = objeto.optString("tipo", "Sin especificar"),
-                    luz = objeto.optString("luz", "Sin especificar")
+                    luz = objeto.optString("luz", "Sin especificar"),
+                    riegos = objeto.optInt("riegos", 0)
                 )
             )
         }
+    }
+    fun guardarCambiosRiegos() {
+        guardarPlantas()
     }
 }

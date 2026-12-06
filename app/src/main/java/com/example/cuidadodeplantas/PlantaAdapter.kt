@@ -21,6 +21,7 @@ class PlantaAdapter(
 
         val riego: TextView =
             itemView.findViewById(R.id.txtRiegoPlanta)
+
         val contadorRiegos: TextView =
             itemView.findViewById(R.id.txtContadorRiegos)
 
@@ -43,23 +44,31 @@ class PlantaAdapter(
         position: Int
     ) {
         val planta = plantas[position]
+
         holder.nombre.text = planta.nombre
         holder.riego.text = planta.riego
-        holder.contadorRiegos.text = holder.itemView.context.getString(
-            R.string.contador_riegos, planta.riegos
-        )
-        holder.btnRegar.setOnClickListener {
-            planta.riegos++
-            holder.contadorRiegos.text = holder.itemView.context.getString(
+
+        holder.contadorRiegos.text =
+            holder.itemView.context.getString(
                 R.string.contador_riegos, planta.riegos
             )
+
+        holder.btnRegar.setOnClickListener {
+            planta.riegos++
+
+            holder.contadorRiegos.text =
+                holder.itemView.context.getString(
+                    R.string.contador_riegos, planta.riegos
+                )
+
+            (holder.itemView.context as? ListaPlantasActivity)
+                ?.guardarCambiosRiegos()
         }
+
         holder.itemView.setOnClickListener {
             alSeleccionarPlanta(planta)
         }
     }
 
-    override fun getItemCount(): Int {
-        return plantas.size
-    }
+    override fun getItemCount(): Int = plantas.size
 }
