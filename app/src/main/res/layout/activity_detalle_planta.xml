@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -52,8 +52,16 @@
             android:layout_height="wrap_content"
             android:text="@string/detalle_luz"
             android:textSize="16sp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="16dp" />
 
+        <TextView
+            android:id="@+id/txtDetalleContadorRiegos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Riegos realizados: 0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
 
         <Button
             android:id="@+id/btnEditarPlanta"
@@ -63,7 +71,6 @@
             android:minHeight="48dp"
             android:layout_marginBottom="8dp"
             android:text="@string/editar_planta" />
-
 
         <Button
             android:id="@+id/btnEliminarPlanta"
@@ -80,7 +87,6 @@
             android:minHeight="48dp"
             android:layout_marginBottom="16dp"
             android:text="@string/marcar_planta" />
-
 
         <Button
             android:id="@+id/btnVolverPlantas"

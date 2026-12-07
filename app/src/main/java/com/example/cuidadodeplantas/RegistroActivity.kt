@@ -35,7 +35,7 @@ class RegistroActivity : AppCompatActivity() {
         val btnRegistrarse = findViewById<Button>(R.id.btnRegistrarse)
 
         btnRegistrarse.setOnClickListener {
-
+            Toast.makeText(this, "Botón presionado", Toast.LENGTH_SHORT).show()
             val nombreTexto = nombre.text.toString().trim()
             val correoTexto = correo.text.toString().trim()
             val contrasenaTexto = contrasena.text.toString()

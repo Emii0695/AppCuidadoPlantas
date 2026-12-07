@@ -1,3 +1,4 @@
+
 package com.example.cuidadodeplantas
 
 import android.app.Activity
@@ -11,6 +12,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -58,11 +60,11 @@ class ListaPlantasActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_lista_plantas)
+
         cargarPlantas()
 
         val recyclerView =
             findViewById<RecyclerView>(R.id.rvPlantas)
-
 
         adaptador = PlantaAdapter(listaPlantas) { planta ->
             val intent = Intent(this, DetallePlantaActivity::class.java)
@@ -73,29 +75,37 @@ class ListaPlantasActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-
-        recyclerView.layoutManager =
-            LinearLayoutManager(this)
-
+        recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adaptador
 
         findViewById<Button>(R.id.btnAgregarPlanta)
             .setOnClickListener {
-
                 val intent = Intent(
                     this,
                     AgregarPlantaActivity::class.java
                 )
-
                 agregarPlantaLauncher.launch(intent)
             }
 
+        findViewById<Button>(R.id.btnAsistenteIA)
+            .setOnClickListener {
+                val intent = Intent(this, AsistenteIAActivity::class.java)
+                startActivity(intent)
+            }
 
-        findViewById<Button>(R.id.btnAsistenteIA).setOnClickListener {
-            val intent = Intent(this, AsistenteIAActivity::class.java)
-            startActivity(intent)
-        }
+        findViewById<Button>(R.id.btnCerrarSesion)
+            .setOnClickListener {
 
+                FirebaseAuth.getInstance().signOut()
+
+                val intent = Intent(this, MainActivity::class.java)
+                intent.flags =
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+                startActivity(intent)
+                finish()
+            }
 
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
@@ -115,7 +125,6 @@ class ListaPlantasActivity : AppCompatActivity() {
             insets
         }
     }
-
 
     private fun guardarPlantas() {
         val preferencias = getSharedPreferences(
@@ -166,6 +175,7 @@ class ListaPlantasActivity : AppCompatActivity() {
             )
         }
     }
+
     fun guardarCambiosRiegos() {
         guardarPlantas()
     }
