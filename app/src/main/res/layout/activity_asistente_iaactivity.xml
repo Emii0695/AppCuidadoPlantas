@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -43,5 +43,13 @@
         android:minHeight="48dp"
         android:layout_marginTop="16dp"
         android:text="@string/btn_preguntar_ia" />
+
+    <Button
+        android:id="@+id/btnSalirIA"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="8dp"
+        android:text="Volver a la lista" />
 
 </LinearLayout>

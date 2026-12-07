@@ -23,29 +23,55 @@ class MainActivity : AppCompatActivity() {
 
         auth = FirebaseAuth.getInstance()
 
+        // Si ya existe una sesión, entrar directamente a las plantas.
+        if (auth.currentUser != null) {
+            startActivity(Intent(this, ListaPlantasActivity::class.java))
+            finish()
+            return
+        }
+
         val correo = findViewById<EditText>(R.id.edtCorreo)
         val contrasena = findViewById<EditText>(R.id.edtContrasena)
         val btnIngresar = findViewById<Button>(R.id.btnIngresar)
-        findViewById<Button>(R.id.btnIrRegistro).setOnClickListener {
-            val intent = Intent(this, RegistroActivity::class.java)
-            startActivity(intent)
+        val btnRegistro = findViewById<Button>(R.id.btnIrRegistro)
+
+        btnRegistro.setOnClickListener {
+            startActivity(Intent(this, RegistroActivity::class.java))
         }
 
         btnIngresar.setOnClickListener {
+
             val email = correo.text.toString().trim()
             val password = contrasena.text.toString()
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Completa todos los campos",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
+            btnIngresar.isEnabled = false
+
             auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this) { tarea ->
+
+                    btnIngresar.isEnabled = true
+
                     if (tarea.isSuccessful) {
-                        Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
-                        startActivity(Intent(this, ListaPlantasActivity::class.java))
+                        Toast.makeText(
+                            this,
+                            "Inicio de sesión exitoso",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        startActivity(
+                            Intent(this, ListaPlantasActivity::class.java)
+                        )
                         finish()
+
                     } else {
                         Toast.makeText(
                             this,
@@ -56,9 +82,21 @@ class MainActivity : AppCompatActivity() {
                 }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+        ViewCompat.setOnApplyWindowInsetsListener(
+            findViewById(R.id.main)
+        ) { vista, insets ->
+
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            vista.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
             insets
         }
     }

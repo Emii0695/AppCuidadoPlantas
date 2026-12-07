@@ -1,3 +1,4 @@
+
 package com.example.cuidadodeplantas
 
 import android.os.Bundle
@@ -45,6 +46,11 @@ class AsistenteIAActivity : AppCompatActivity() {
             }
 
             respuesta.text = mensaje
+        }
+
+        // Botón para volver a la lista de plantas
+        findViewById<Button>(R.id.btnSalirIA).setOnClickListener {
+            finish()
         }
     }
 }

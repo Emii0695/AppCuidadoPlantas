@@ -3,6 +3,7 @@ package com.example.cuidadodeplantas
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -13,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.UserProfileChangeRequest
 
 class RegistroActivity : AppCompatActivity() {
@@ -29,37 +31,48 @@ class RegistroActivity : AppCompatActivity() {
         val nombre = findViewById<EditText>(R.id.edtNombre)
         val correo = findViewById<EditText>(R.id.edtCorreoRegistro)
         val contrasena = findViewById<EditText>(R.id.edtContrasenaRegistro)
-        val confirmarContrasena = findViewById<EditText>(R.id.edtConfirmarContrasena)
+        val confirmar = findViewById<EditText>(R.id.edtConfirmarContrasena)
         val experiencia = findViewById<RadioGroup>(R.id.rgExperiencia)
         val terminos = findViewById<CheckBox>(R.id.chkTerminos)
         val btnRegistrarse = findViewById<Button>(R.id.btnRegistrarse)
+        val btnVolver = findViewById<Button>(R.id.btnVolverLogin)
+
+        // Regresar al inicio de sesión
+        btnVolver.setOnClickListener {
+            finish()
+        }
 
         btnRegistrarse.setOnClickListener {
-            Toast.makeText(this, "Botón presionado", Toast.LENGTH_SHORT).show()
+
             val nombreTexto = nombre.text.toString().trim()
             val correoTexto = correo.text.toString().trim()
-            val contrasenaTexto = contrasena.text.toString()
-            val confirmarTexto = confirmarContrasena.text.toString()
+            val password = contrasena.text.toString()
+            val confirmarTexto = confirmar.text.toString()
 
             when {
                 nombreTexto.isBlank() -> {
                     nombre.error = "Ingresa tu nombre"
+                    nombre.requestFocus()
                 }
 
                 correoTexto.isBlank() -> {
                     correo.error = "Ingresa tu correo"
+                    correo.requestFocus()
                 }
 
-                !android.util.Patterns.EMAIL_ADDRESS.matcher(correoTexto).matches() -> {
+                !Patterns.EMAIL_ADDRESS.matcher(correoTexto).matches() -> {
                     correo.error = "Ingresa un correo válido"
+                    correo.requestFocus()
                 }
 
-                contrasenaTexto.length < 6 -> {
+                password.length < 6 -> {
                     contrasena.error = "La contraseña debe tener al menos 6 caracteres"
+                    contrasena.requestFocus()
                 }
 
-                contrasenaTexto != confirmarTexto -> {
-                    confirmarContrasena.error = "Las contraseñas no coinciden"
+                password != confirmarTexto -> {
+                    confirmar.error = "Las contraseñas no coinciden"
+                    confirmar.requestFocus()
                 }
 
                 experiencia.checkedRadioButtonId == -1 -> {
@@ -73,7 +86,7 @@ class RegistroActivity : AppCompatActivity() {
                 else -> {
                     btnRegistrarse.isEnabled = false
 
-                    auth.createUserWithEmailAndPassword(correoTexto, contrasenaTexto)
+                    auth.createUserWithEmailAndPassword(correoTexto, password)
                         .addOnCompleteListener { tarea ->
 
                             if (tarea.isSuccessful) {
@@ -91,34 +104,49 @@ class RegistroActivity : AppCompatActivity() {
                                             Toast.LENGTH_LONG
                                         ).show()
 
-                                        val intent = Intent(this, ListaPlantasActivity::class.java)
-                                        startActivity(intent)
+                                        startActivity(
+                                            Intent(this, ListaPlantasActivity::class.java)
+                                        )
                                         finish()
                                     }
 
                             } else {
                                 btnRegistrarse.isEnabled = true
 
-                                Toast.makeText(
-                                    this,
-                                    tarea.exception?.localizedMessage
-                                        ?: "No se pudo completar el registro",
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                val codigo = (tarea.exception as? FirebaseAuthException)?.errorCode
+
+                                val mensaje = when (codigo) {
+                                    "ERROR_EMAIL_ALREADY_IN_USE" ->
+                                        "Este correo ya está registrado"
+
+                                    "ERROR_INVALID_EMAIL" ->
+                                        "El correo ingresado no es válido"
+
+                                    "ERROR_WEAK_PASSWORD" ->
+                                        "La contraseña es demasiado débil"
+
+                                    "ERROR_NETWORK_REQUEST_FAILED" ->
+                                        "Revisa tu conexión a internet"
+
+                                    else ->
+                                        "No se pudo crear la cuenta. Inténtalo nuevamente"
+                                }
+
+                                Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
                             }
                         }
                 }
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { vista, insets ->
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
-            v.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
+            vista.setPadding(
+                barras.left,
+                barras.top,
+                barras.right,
+                barras.bottom
             )
             insets
         }
