@@ -1,5 +1,5 @@
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,46 +10,46 @@
         android:id="@+id/txtTituloAsistenteIA"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
         android:text="@string/titulo_asistente_ia"
         android:textSize="24sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginBottom="24dp" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtRespuestaIA"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
         android:gravity="top"
-        android:text="@string/bienvenida_ia"
-        android:textSize="16sp" />
+        android:padding="16dp"
+        android:textSize="16sp"
+        tools:text="@string/bienvenida_ia" />
 
     <EditText
         android:id="@+id/edtPreguntaIA"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
         android:hint="@string/hint_pregunta_ia"
         android:inputType="textMultiLine"
         android:maxLength="300"
-        android:maxLines="4" />
+        android:maxLines="4"
+        android:minHeight="48dp" />
 
     <Button
         android:id="@+id/btnPreguntarIA"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
         android:layout_marginTop="16dp"
+        android:minHeight="48dp"
         android:text="@string/btn_preguntar_ia" />
 
     <Button
         android:id="@+id/btnSalirIA"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
         android:layout_marginTop="8dp"
+        android:minHeight="48dp"
         android:text="Volver a la lista" />
 
 </LinearLayout>

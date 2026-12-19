@@ -51,5 +51,19 @@
 
     <string name="contador_riegos">Riegos realizados: %1$d</string>
 
+    <!-- Firebase AI Logic -->
+    <string name="gemini_modelo" translatable="false">gemini-3.5-flash-lite</string>
+
+    <string name="gemini_prompt">Eres el asistente de GreenSoul. Responde la pregunta %1$s utilizando únicamente las plantas registradas en esta lista: %2$s. Menciona las plantas por su nombre. Responde en español, con lenguaje respetuoso y sin formato Markdown. No inventes datos ni fechas de riego.</string>
+
+    <string name="ia_espera">Consultando tus plantas y preparando una respuesta...</string>
+
+    <string name="ia_sin_plantas">Primero debes agregar plantas a tu lista.</string>
+
+    <string name="ia_error">No pudimos obtener una respuesta. Revisa tu conexión e inténtalo nuevamente.</string>
+
+    <string name="ia_pregunta_vacia">Escribe una pregunta.</string>
+
+
 </resources>
 
